@@ -300,6 +300,26 @@
     {
 
         int retorno = 0;
+            if (getDadosDeTodasEstruturasAuxiliares(vetorAux)==TODAS_ESTRUTURAS_AUXILIARES_VAZIAS)
+                retorno= TODAS_ESTRUTURAS_AUXILIARES_VAZIAS;
+            else{
+                int qtd=0;
+                for(int i=0; i<TAM; i++){
+                    if(vetorPrincipal[i].valor!=NULL){
+                        qtd+=vetorPrincipal[i].quantidade;
+                    }
+                }
+                for (int i = 0; i < qtd - 1; i++) {
+                    for (int j = i + 1; j < qtd; j++) {
+                        if (vetorAux[i] > vetorAux[j]) {
+                            int aux = vetorAux[i];
+                            vetorAux[i] = vetorAux[j];
+                            vetorAux[j] = aux;
+                        }
+                    }
+                }
+                retorno= SUCESSO;
+            }
         return retorno;
     }
 
@@ -318,6 +338,30 @@
     {
 
         int retorno = 0;
+        if(ehPosicaoValida(posicao)== POSICAO_INVALIDA)
+            retorno= POSICAO_INVALIDA;
+        else if(vetorPrincipal[posicao-1].valor==NULL)
+        retorno= SEM_ESTRUTURA_AUXILIAR;
+        else if(novoTamanho<0)
+            retorno= NOVO_TAMANHO_INVALIDO;
+        else{
+            int tamanhoAtual = vetorPrincipal[posicao-1].tamanho;
+            int tamanhoNovo = tamanhoAtual + novoTamanho;
+            if(tamanhoNovo < 1)
+                retorno= NOVO_TAMANHO_INVALIDO;
+            else{
+                int *novo = realloc(vetorPrincipal[posicao-1].valor, tamanhoNovo * sizeof(int));
+                if(novo==NULL)
+                    retorno= SEM_ESPACO_DE_MEMORIA;
+                else{
+                    vetorPrincipal[posicao-1].valor = novo;
+                    vetorPrincipal[posicao-1].tamanho = tamanhoNovo;
+                    if(vetorPrincipal[posicao-1].quantidade > tamanhoNovo)
+                        vetorPrincipal[posicao-1].quantidade = tamanhoNovo;
+                    retorno= SUCESSO;
+                }
+            }
+        }
         return retorno;
     }
 
@@ -334,7 +378,14 @@
     {
 
         int retorno = 0;
-
+        if(ehPosicaoValida(posicao)== POSICAO_INVALIDA)
+            retorno= POSICAO_INVALIDA;
+        else if(vetorPrincipal[posicao-1].valor==NULL)
+            retorno= SEM_ESTRUTURA_AUXILIAR;
+        else if(vetorPrincipal[posicao-1].quantidade==0)
+            retorno= ESTRUTURA_AUXILIAR_VAZIA;
+        else
+            retorno= vetorPrincipal[posicao-1].quantidade;
         return retorno;
     }
 
